@@ -6,6 +6,7 @@
 }
 
 body {
+  font-family: var(--font-sans);
   color: #0f2a33;
   min-height: 100vh;
   background-color: #eef3f5;
