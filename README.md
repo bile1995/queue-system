@@ -9,19 +9,19 @@ A web app that replaces shouting and paper lists in hospital waiting rooms. Rece
 ## Screenshots
 
 ### Patient ticket tracker
-![Patient ticket tracker](screenshots/ticket.png)
+![Patient ticket tracker](screenshots/ticket.png.jpeg)
 
 ### Reception desk
-![Reception desk](screenshots/reception.png)
+![Reception desk](screenshots/reception.png.jpeg)
 
 ### Waiting-room screen
-![Waiting-room screen](screenshots/display.png)
+![Waiting-room screen](screenshots/display.png.jpeg)
 
 ### Admin dashboard
-![Admin dashboard](screenshots/admin.png)
+![Admin dashboard](screenshots/admin.png.jpeg)
 
 ### Home page
-![Home page](screenshots/home.png)
+![Home page](screenshots/home.png.jpeg)
 
 ## What it does
 
