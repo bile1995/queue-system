@@ -2,9 +2,9 @@
 
 A web app that replaces shouting and paper lists in hospital waiting rooms. Reception issues numbered tickets, staff call the next patient, a waiting-room screen shows who is next, and patients check their place in line from their own phone.
 
-**Live demo:** https://YOUR-VERCEL-LINK.vercel.app (demo data, so the first load can take about a minute)
+**Live demo:** https://client-queue-bond.vercel.app (demo data, so the first load can take about a minute)
 
-**Waiting-room screen:** https://YOUR-VERCEL-LINK.vercel.app/display
+**Waiting-room screen:** https://client-queue-bond.vercel.app/display
 
 ## Screenshots
 
