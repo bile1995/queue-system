@@ -8,6 +8,8 @@ export default function Admin() {
   const [deptName, setDeptName] = useState("");
   const [deptPrefix, setDeptPrefix] = useState("");
   const [staff, setStaff] = useState({ name: "", email: "", password: "", role: "reception" });
+  const [demoEnabled, setDemoEnabled] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -24,6 +26,31 @@ export default function Admin() {
     api("/departments").then(setDepartments).catch((e) => setError(e.message));
   }
   useEffect(loadDepartments, []);
+
+  useEffect(() => {
+    api("/admin/demo-status")
+      .then((r) => setDemoEnabled(r.enabled))
+      .catch(() => {});
+  }, []);
+
+  async function runDemo() {
+    const ok = window.confirm(
+      "This deletes all departments and tickets and creates sample data. Continue?"
+    );
+    if (!ok) return;
+    setError("");
+    setMessage("");
+    setDemoBusy(true);
+    try {
+      const res = await api("/admin/demo-data", { method: "POST" });
+      setMessage(res.message + " " + res.tickets + " sample tickets in " + res.departments + " departments.");
+      loadStats();
+      loadDepartments();
+    } catch (err) {
+      setError(err.message);
+    }
+    setDemoBusy(false);
+  }
 
   async function addDepartment(e) {
     e.preventDefault();
@@ -73,6 +100,21 @@ export default function Admin() {
       <h1 className="font-display text-3xl font-bold">Today at the hospital</h1>
       {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-red-700">{error}</p>}
       {message && <p className="mt-4 rounded-xl bg-green-50 px-4 py-3 text-green-800">{message}</p>}
+
+      {demoEnabled && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <p className="max-w-xl text-amber-900">
+            Demo mode is on. Fill today&apos;s queue with sample patients before you show the system.
+          </p>
+          <button
+            onClick={runDemo}
+            disabled={demoBusy}
+            className="rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-900 hover:bg-amber-300 disabled:opacity-60"
+          >
+            {demoBusy ? "Creating demo data..." : "Run demo data"}
+          </button>
+        </div>
+      )}
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map(([label, value, color]) => (

@@ -18,6 +18,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/departments", require("./routes/departments"));
 app.use("/api/tickets", require("./routes/tickets"));
+app.use("/api/admin", require("./routes/admin"));
 
 app.use((err, req, res, next) => {
   console.error(err);
