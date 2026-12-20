@@ -34,9 +34,7 @@ export default function Admin() {
   }, []);
 
   async function runDemo() {
-    const ok = window.confirm(
-      "This deletes all departments and tickets and creates sample data. Continue?"
-    );
+    const ok = window.confirm("This deletes all departments and tickets and creates sample data. Continue?");
     if (!ok) return;
     setError("");
     setMessage("");
@@ -44,6 +42,27 @@ export default function Admin() {
     try {
       const res = await api("/admin/demo-data", { method: "POST" });
       setMessage(res.message + " " + res.tickets + " sample tickets in " + res.departments + " departments.");
+      loadStats();
+      loadDepartments();
+    } catch (err) {
+      setError(err.message);
+    }
+    setDemoBusy(false);
+  }
+
+  async function clearEverything() {
+    const answer = window.prompt(
+      "This erases ALL departments and tickets and removes the demo accounts (your own account stays). Type CLEAR to continue."
+    );
+    if (answer !== "CLEAR") return;
+    setError("");
+    setMessage("");
+    setDemoBusy(true);
+    try {
+      const res = await api("/admin/clear-data", { method: "POST" });
+      setMessage(
+        res.message + " Removed " + res.tickets + " tickets, " + res.departments + " departments and " + res.users + " demo accounts. Add your departments below."
+      );
       loadStats();
       loadDepartments();
     } catch (err) {
@@ -102,17 +121,27 @@ export default function Admin() {
       {message && <p className="mt-4 rounded-xl bg-green-50 px-4 py-3 text-green-800">{message}</p>}
 
       {demoEnabled && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+        <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4">
           <p className="max-w-xl text-amber-900">
-            Demo mode is on. Fill today&apos;s queue with sample patients before you show the system.
+            Demo mode is on. Fill today&apos;s queue with sample patients before you show the system, or erase
+            everything to start with your own data.
           </p>
-          <button
-            onClick={runDemo}
-            disabled={demoBusy}
-            className="rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-900 hover:bg-amber-300 disabled:opacity-60"
-          >
-            {demoBusy ? "Creating demo data..." : "Run demo data"}
-          </button>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button
+              onClick={runDemo}
+              disabled={demoBusy}
+              className="rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-900 hover:bg-amber-300 disabled:opacity-60"
+            >
+              {demoBusy ? "Working..." : "Run demo data"}
+            </button>
+            <button
+              onClick={clearEverything}
+              disabled={demoBusy}
+              className="rounded-xl px-5 py-3 font-bold text-red-700 ring-1 ring-red-300 hover:bg-red-50 disabled:opacity-60"
+            >
+              Clear all data
+            </button>
+          </div>
         </div>
       )}
 
@@ -146,6 +175,9 @@ export default function Admin() {
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <section>
           <h2 className="font-display text-2xl font-bold">Departments</h2>
+          {departments.length === 0 && (
+            <p className="mt-3 text-slate-500">No departments yet. Add your first one below.</p>
+          )}
           <ul className="mt-3 divide-y divide-slate-200 rounded-xl bg-white shadow-sm">
             {departments.map((d) => (
               <li key={d._id} className="flex justify-between px-4 py-3">

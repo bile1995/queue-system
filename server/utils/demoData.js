@@ -64,4 +64,15 @@ async function seedDemo() {
   return { departments: depts.length, tickets: n };
 }
 
-module.exports = { seedDemo };
+async function clearAll(keepUserId) {
+  const tickets = await Ticket.deleteMany({});
+  const departments = await Department.deleteMany({});
+  const users = await User.deleteMany({ email: /@demo\.com$/i, _id: { $ne: keepUserId } });
+  return {
+    tickets: tickets.deletedCount,
+    departments: departments.deletedCount,
+    users: users.deletedCount,
+  };
+}
+
+module.exports = { seedDemo, clearAll };
